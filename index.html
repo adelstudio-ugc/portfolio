@@ -1,612 +1,105 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adel Studio — UGC Creator Photo & Voyage</title>
+  <title>Adel Studio — UGC Creator Photo & Travel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
-      --cream: #F7F4EF;
-      --sand: #E8E2D9;
-      --warm-dark: #1C1814;
-      --warm-mid: #5C5248;
-      --accent: #C4956A;
-      --accent-light: #E8C9A8;
+      --cream: #f6ecdf;
+      --sand: #ecd9c6;
+      --warm-dark: #6d3d3d;
+      --warm-mid: #8a5a5a;
+      --accent: #ea91c1;
+      --accent-light: #f3b8d8;
+      --blue: #73c3de;
     }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--warm-dark);
-      min-height: 100vh;
-    }
-
-    /* NAV */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 4rem;
-      border-bottom: 0.5px solid var(--sand);
-      background: var(--cream);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--warm-dark); min-height: 100vh; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; border-bottom: 0.5px solid var(--sand); background: var(--cream); position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
     .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--warm-mid);
-      text-decoration: none;
-      font-weight: 400;
-      transition: color 0.2s;
-    }
-
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-mid); text-decoration: none; font-weight: 400; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
-
-    /* HERO */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 520px;
-    }
-
-    .hero-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 5rem 4rem;
-      border-right: 0.5px solid var(--sand);
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 58px;
-      font-weight: 300;
-      line-height: 1.08;
-      margin-bottom: 1.5rem;
-    }
-
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; border-right: 0.5px solid var(--sand); }
+    .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 300; line-height: 1.08; margin-bottom: 1.5rem; }
     h1 em { font-style: italic; color: var(--accent); }
-
-    .hero-sub {
-      font-size: 15px;
-      color: var(--warm-mid);
-      line-height: 1.75;
-      max-width: 400px;
-      font-weight: 300;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-dark {
-      background: var(--warm-dark);
-      color: var(--cream);
-      border: none;
-      padding: 13px 30px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: background 0.2s;
-      display: inline-block;
-    }
-
+    .hero-sub { font-size: 15px; color: var(--warm-mid); line-height: 1.75; max-width: 400px; font-weight: 300; }
+    .hero-ctas { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .btn-dark { background: var(--warm-dark); color: var(--cream); border: none; padding: 13px 30px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; text-decoration: none; transition: background 0.2s; display: inline-block; }
     .btn-dark:hover { background: var(--accent); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--warm-dark);
-      border: 0.5px solid var(--warm-dark);
-      padding: 13px 30px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: all 0.2s;
-      display: inline-block;
-    }
-
+    .btn-outline { background: transparent; color: var(--warm-dark); border: 0.5px solid var(--warm-dark); padding: 13px 30px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; text-decoration: none; transition: all 0.2s; display: inline-block; }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* HERO VISUAL */
-    .hero-visual {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-    }
-
-    .hero-img {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      background: #D6CFC4;
-      border-left: 0.5px solid var(--sand);
-      border-bottom: 0.5px solid var(--sand);
-    }
-
-    .hero-img.tall { grid-row: span 2; background: #C9C3B8; }
-    .hero-img.b { background: #BFB8AE; }
-    .hero-img.c { background: #C4BDB3; }
-
-    .hero-img i { font-size: 36px; color: rgba(28,24,20,0.15); }
-
-    .img-label {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(28,24,20,0.35);
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    /* STATS */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 0.5px solid var(--sand);
-      border-bottom: 0.5px solid var(--sand);
-    }
-
-    .stat {
-      padding: 2rem;
-      border-right: 0.5px solid var(--sand);
-      text-align: center;
-    }
-
+    .hero-visual { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .hero-img { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #ecd9c6; border-left: 0.5px solid var(--sand); border-bottom: 0.5px solid var(--sand); }
+    .hero-img.tall { grid-row: span 2; background: #f0dfd0; }
+    .hero-img.b { background: #dde8f0; }
+    .hero-img.c { background: #f5e0ee; }
+    .hero-img i { font-size: 36px; color: rgba(109,61,61,0.15); }
+    .img-label { position: absolute; bottom: 14px; left: 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(109,61,61,0.4); font-family: 'DM Sans', sans-serif; }
+    .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.5px solid var(--sand); border-bottom: 0.5px solid var(--sand); }
+    .stat { padding: 2rem; border-right: 0.5px solid var(--sand); text-align: center; }
     .stat:last-child { border-right: none; }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 300;
-      color: var(--warm-dark);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--warm-mid);
-      margin-top: 6px;
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 4rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-tag {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 300;
-      white-space: nowrap;
-    }
-
-    .section-line {
-      flex: 1;
-      height: 0.5px;
-      background: var(--sand);
-      min-width: 20px;
-    }
-
-    /* PORTFOLIO GRID */
-    .ugc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--sand);
-      border: 0.5px solid var(--sand);
-    }
-
-    .ugc-card {
-      background: var(--cream);
-      padding: 1.5rem;
-    }
-
-    .ugc-thumb {
-      height: 200px;
-      border-radius: 2px;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ugc-thumb.t1 { background: #D6CFC4; }
-    .ugc-thumb.t2 { background: #C9C3B8; }
-    .ugc-thumb.t3 { background: #BFB8AE; }
-    .ugc-thumb.t4 { background: #A8A29A; }
-    .ugc-thumb.t5 { background: #C4B8A8; }
-    .ugc-thumb.t6 { background: #D0C9BE; }
-
-    .play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(28,24,20,0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .play-btn:hover { background: var(--accent); }
-
-    .vid-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--warm-dark);
-      color: var(--cream);
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 1px;
-    }
-
-    .ugc-brand {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 5px;
-    }
-
-    .ugc-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--warm-dark);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .ugc-meta {
-      display: flex;
-      gap: 1.2rem;
-      font-size: 11px;
-      color: var(--warm-mid);
-    }
-
-    .ugc-meta span {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .ugc-meta i { font-size: 13px; }
-
-    /* SERVICES */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--sand);
-      border: 0.5px solid var(--sand);
-    }
-
-    .service-card {
-      background: var(--cream);
-      padding: 2.5rem 2rem;
-      position: relative;
-    }
-
-    .service-card.featured {
-      border: 1.5px solid var(--accent);
-    }
-
-    .popular-badge {
-      position: absolute;
-      top: -1px;
-      right: 20px;
-      background: var(--accent);
-      color: var(--cream);
-      font-size: 9px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 0 0 4px 4px;
-    }
-
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border: 0.5px solid var(--sand);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      border-radius: 2px;
-      color: var(--accent);
-      font-size: 22px;
-    }
-
-    .service-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .service-desc {
-      font-size: 13px;
-      color: var(--warm-mid);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    .service-price {
-      margin-top: 1.5rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--warm-dark);
-    }
-
-    .service-price small {
-      font-size: 13px;
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      color: var(--warm-mid);
-    }
-
-    /* À PROPOS */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--sand);
-      border: 0.5px solid var(--sand);
-    }
-
-    .about-text {
-      background: var(--cream);
-      padding: 3rem;
-    }
-
-    .about-text p {
-      font-size: 15px;
-      color: var(--warm-mid);
-      line-height: 1.8;
-      font-weight: 300;
-      margin-bottom: 1rem;
-    }
-
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--warm-dark); line-height: 1; }
+    .stat-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-mid); margin-top: 6px; }
+    section { padding: 4rem; }
+    .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .section-tag { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 500; white-space: nowrap; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; white-space: nowrap; }
+    .section-line { flex: 1; height: 0.5px; background: var(--sand); min-width: 20px; }
+    .ugc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .ugc-card { background: white; border-radius: 4px; overflow: hidden; border: 0.5px solid var(--sand); }
+    .ugc-thumb { position: relative; width: 100%; padding-top: 177.78%; overflow: hidden; background: var(--sand); }
+    .ugc-thumb iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .vid-tag { position: absolute; top: 10px; left: 10px; background: var(--warm-dark); color: var(--cream); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 9px; border-radius: 1px; z-index: 2; }
+    .ugc-info { padding: 1rem 1.25rem 1.25rem; }
+    .ugc-brand { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 5px; }
+    .ugc-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--warm-dark); line-height: 1.3; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--sand); border: 0.5px solid var(--sand); }
+    .service-card { background: var(--cream); padding: 2.5rem 2rem; position: relative; }
+    .service-card.featured { border: 1.5px solid var(--accent); }
+    .popular-badge { position: absolute; top: -1px; right: 20px; background: var(--accent); color: white; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 12px; border-radius: 0 0 4px 4px; }
+    .service-icon { width: 44px; height: 44px; border: 0.5px solid var(--sand); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; border-radius: 2px; color: var(--accent); font-size: 22px; }
+    .service-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 10px; color: var(--warm-dark); }
+    .service-desc { font-size: 13px; color: var(--warm-mid); line-height: 1.7; font-weight: 300; }
+    .service-includes { margin-top: 1rem; display: flex; flex-direction: column; gap: 8px; }
+    .service-includes span { font-size: 13px; color: var(--warm-mid); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+    .service-includes i { color: var(--accent); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--sand); border: 0.5px solid var(--sand); }
+    .about-text { background: var(--cream); padding: 3rem; }
+    .about-text p { font-size: 15px; color: var(--warm-mid); line-height: 1.8; font-weight: 300; margin-bottom: 1rem; }
     .about-text p:last-child { margin-bottom: 0; }
-
-    .about-visual {
-      background: #C9C3B8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 300px;
-      position: relative;
-    }
-
-    .about-visual i { font-size: 48px; color: rgba(28,24,20,0.15); }
-
+    .about-visual { background: #f0dfd0; display: flex; align-items: center; justify-content: center; min-height: 300px; position: relative; }
+    .about-visual i { font-size: 48px; color: rgba(109,61,61,0.15); }
     .about-visual .img-label { bottom: 20px; left: 20px; }
-
-    /* MARQUES */
-    .brands-row {
-      display: flex;
-      gap: 0;
-      border: 0.5px solid var(--sand);
-      overflow: hidden;
-    }
-
-    .brand-pill {
-      flex: 1;
-      text-align: center;
-      padding: 1.5rem 1rem;
-      border-right: 0.5px solid var(--sand);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--warm-mid);
-      letter-spacing: 0.06em;
-      font-style: italic;
-    }
-
+    .brands-row { display: flex; border: 0.5px solid var(--sand); overflow: hidden; }
+    .brand-pill { flex: 1; text-align: center; padding: 1.5rem 1rem; border-right: 0.5px solid var(--sand); font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; color: var(--warm-mid); letter-spacing: 0.06em; font-style: italic; }
     .brand-pill:last-child { border-right: none; }
-
-    /* CTA */
-    .cta-section {
-      background: var(--warm-dark);
-      padding: 5rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .cta-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .cta-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 46px;
-      font-weight: 300;
-      line-height: 1.15;
-      color: var(--cream);
-    }
-
+    .cta-section { background: var(--warm-dark); padding: 5rem 4rem; display: flex; justify-content: space-between; align-items: center; gap: 3rem; flex-wrap: wrap; }
+    .cta-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+    .cta-title { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 300; line-height: 1.15; color: var(--cream); }
     .cta-title em { font-style: italic; color: var(--accent-light); }
-
-    .btn-light {
-      background: var(--cream);
-      color: var(--warm-dark);
-      border: none;
-      padding: 14px 34px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      margin-top: 2rem;
-      transition: background 0.2s;
-      display: inline-block;
-      text-decoration: none;
-    }
-
+    .btn-light { background: var(--cream); color: var(--warm-dark); border: none; padding: 14px 34px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; margin-top: 2rem; transition: background 0.2s; display: inline-block; text-decoration: none; }
     .btn-light:hover { background: var(--accent-light); }
-
-    .contact-block {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 240px;
-    }
-
-    .contact-block p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      font-style: italic;
-      color: rgba(247,244,239,0.4);
-      margin-bottom: 4px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      color: rgba(247,244,239,0.7);
-      font-weight: 300;
-    }
-
+    .contact-block { display: flex; flex-direction: column; gap: 14px; min-width: 240px; }
+    .contact-block p { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: rgba(246,236,223,0.4); margin-bottom: 4px; }
+    .contact-item { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(246,236,223,0.8); font-weight: 300; text-decoration: none; }
     .contact-item i { color: var(--accent); font-size: 18px; }
-
-    /* FOOTER */
-    footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 4rem;
-      border-top: 0.5px solid var(--sand);
-      background: var(--cream);
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--warm-mid);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-size: 12px;
-      color: var(--warm-mid);
-      text-decoration: none;
-      letter-spacing: 0.06em;
-      transition: color 0.2s;
-    }
-
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; border-top: 0.5px solid var(--sand); background: var(--cream); flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-mid); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--warm-mid); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
     .footer-links a:hover { color: var(--accent); }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--warm-mid);
-    }
-
-    /* RESPONSIVE */
+    .footer-copy { font-size: 12px; color: var(--warm-mid); }
     @media (max-width: 900px) {
       nav { padding: 1.25rem 2rem; }
-      .nav-links { gap: 1.5rem; }
       .hero { grid-template-columns: 1fr; }
       .hero-text { padding: 3rem 2rem; border-right: none; border-bottom: 0.5px solid var(--sand); }
       h1 { font-size: 42px; }
@@ -620,9 +113,7 @@
       .cta-section { padding: 3rem 2rem; flex-direction: column; }
       .cta-title { font-size: 36px; }
       footer { padding: 1.25rem 2rem; flex-direction: column; align-items: flex-start; }
-      .footer-links { gap: 1.25rem; }
     }
-
     @media (max-width: 600px) {
       .ugc-grid { grid-template-columns: 1fr; }
       h1 { font-size: 36px; }
@@ -631,232 +122,145 @@
   </style>
 </head>
 <body>
-
-  <!-- NAV -->
   <nav>
     <div class="logo">Adel <span>Studio</span></div>
     <ul class="nav-links">
       <li><a href="#portfolio">Portfolio</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#about">À propos</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-
-  <!-- HERO -->
   <div class="hero">
     <div class="hero-text">
       <p class="eyebrow">UGC Creator · Photo & Travel</p>
-      <h1>Des contenus<br>qui <em>vendent</em><br>par l'image</h1>
-      <p class="hero-sub">Vidéos UGC spécialisées photo & lifestyle de voyage. Contenu authentique avec mannequin, conçu pour les marques qui veulent convertir.</p>
+      <h1>Photographer &<br><em>Passionate</em><br>Videographer</h1>
+      <p class="hero-sub">Specialized UGC videos for photo gear, software & travel lifestyle. Authentic content featuring a model, created for brands that want to convert — plus a growing community of women photographers by my side.</p>
       <div class="hero-ctas">
-        <a href="#portfolio" class="btn-dark">Voir le portfolio</a>
-        <a href="#contact" class="btn-outline">Me contacter</a>
+        <a href="#portfolio" class="btn-dark">View Portfolio</a>
+        <a href="#contact" class="btn-outline">Get in touch</a>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-img tall">
-        <i class="ti ti-camera"></i>
-        <span class="img-label">Voyage · Produit</span>
-      </div>
-      <div class="hero-img b">
-        <i class="ti ti-video"></i>
-        <span class="img-label">Review gear</span>
-      </div>
-      <div class="hero-img c">
-        <i class="ti ti-user"></i>
-        <span class="img-label">Lifestyle</span>
-      </div>
+      <div class="hero-img tall"><i class="ti ti-camera"></i><span class="img-label">Travel · Product</span></div>
+      <div class="hero-img b"><i class="ti ti-video"></i><span class="img-label">Gear review</span></div>
+      <div class="hero-img c"><i class="ti ti-user"></i><span class="img-label">Lifestyle</span></div>
     </div>
   </div>
-
-  <!-- STATS -->
   <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-num">15+</div>
-      <div class="stat-label">Vidéos UGC</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">8+</div>
-      <div class="stat-label">Destinations</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Droits cédés</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">48h</div>
-      <div class="stat-label">Délai livraison</div>
-    </div>
+    <div class="stat"><div class="stat-num">6k+</div><div class="stat-label">Photographers following</div></div>
+    <div class="stat"><div class="stat-num">Bali</div><div class="stat-label">& France based</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Specialized in my field</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Women private community</div></div>
   </div>
-
-  <!-- PORTFOLIO -->
   <section id="portfolio">
     <div class="section-header">
       <p class="section-tag">Portfolio</p>
-      <h2>Créations récentes</h2>
       <div class="section-line"></div>
     </div>
     <div class="ugc-grid">
       <div class="ugc-card">
-        <div class="ugc-thumb t1">
-          <span class="vid-tag">Unboxing</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Gear Photo</p>
-        <p class="ugc-title">Déballage sac photo — Maroc</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 0:45</span>
-          <span><i class="ti ti-eye"></i> Reels / TikTok</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Promo</span><iframe src="https://www.instagram.com/reel/DWvR1qfEQmb/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Photo Studio</p><p class="ugc-title">Studio promotion</p></div>
       </div>
       <div class="ugc-card">
-        <div class="ugc-thumb t2">
-          <span class="vid-tag">Review</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Accessoires</p>
-        <p class="ugc-title">Test filtre ND — heure dorée</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 1:12</span>
-          <span><i class="ti ti-eye"></i> YouTube Shorts</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Review</span><iframe src="https://www.instagram.com/reel/DWopNRqkkN2/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Photo Equipment</p><p class="ugc-title">Camcorder review</p></div>
       </div>
       <div class="ugc-card">
-        <div class="ugc-thumb t3">
-          <span class="vid-tag">Lifestyle</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Vêtements</p>
-        <p class="ugc-title">Look shooting voyage — Lisbonne</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 0:30</span>
-          <span><i class="ti ti-eye"></i> Reels / TikTok</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Lifestyle</span><iframe src="https://www.instagram.com/reel/DGluAe8if4z/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Lifestyle</p><p class="ugc-title">Storytelling video</p></div>
       </div>
       <div class="ugc-card">
-        <div class="ugc-thumb t4">
-          <span class="vid-tag">Tutoriel</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Logiciel</p>
-        <p class="ugc-title">Setup Capture One en voyage</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 2:00</span>
-          <span><i class="ti ti-eye"></i> YouTube</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Setup</span><iframe src="https://www.instagram.com/reel/DGN5b8aCN0T/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Photo Equipment</p><p class="ugc-title">Light setup</p></div>
       </div>
       <div class="ugc-card">
-        <div class="ugc-thumb t5">
-          <span class="vid-tag">Produit</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Bijoux & Mode</p>
-        <p class="ugc-title">Shooting collier — golden hour Santorini</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 0:20</span>
-          <span><i class="ti ti-eye"></i> Stories / Reels</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Audio</span><iframe src="https://www.instagram.com/reel/DF-Jyx3i4Jn/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Audio</p><p class="ugc-title">DJI Mic Mini review</p></div>
       </div>
       <div class="ugc-card">
-        <div class="ugc-thumb t6">
-          <span class="vid-tag">BTS</span>
-          <div class="play-btn"><i class="ti ti-player-play"></i></div>
-        </div>
-        <p class="ugc-brand">Behind the scenes</p>
-        <p class="ugc-title">Setup photo produit en extérieur</p>
-        <div class="ugc-meta">
-          <span><i class="ti ti-clock"></i> 1:30</span>
-          <span><i class="ti ti-eye"></i> YouTube / Reels</span>
-        </div>
+        <div class="ugc-thumb"><span class="vid-tag">Gear</span><iframe src="https://www.instagram.com/reel/DGYZGi1i9hq/embed" allowfullscreen></iframe></div>
+        <div class="ugc-info"><p class="ugc-brand">Photo Equipment</p><p class="ugc-title">My photography gear</p></div>
       </div>
     </div>
   </section>
-
-  <!-- MARQUES -->
   <div class="brands-row">
-    <div class="brand-pill">Gear photo</div>
-    <div class="brand-pill">Accessoires voyage</div>
-    <div class="brand-pill">Mode outdoor</div>
-    <div class="brand-pill">Logiciels photo</div>
-    <div class="brand-pill">Bijoux & lifestyle</div>
+    <div class="brand-pill">Gear</div>
+    <div class="brand-pill">Travel Accessories</div>
+    <div class="brand-pill">Photo Equipment</div>
+    <div class="brand-pill">Photo Software</div>
+    <div class="brand-pill">Lifestyle</div>
   </div>
-
-  <!-- SERVICES -->
   <section id="services">
     <div class="section-header">
-      <p class="section-tag">Offres</p>
-      <h2>Services UGC</h2>
+      <p class="section-tag">Offers</p>
       <div class="section-line"></div>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon"><i class="ti ti-video"></i></div>
-        <p class="service-name">Vidéo Essentielle</p>
-        <p class="service-desc">1 vidéo UGC verticale 15–45s, 1 format livré (Reels ou TikTok), sous-titres inclus, 1 révision.</p>
-        <p class="service-price">150€ <small>/ vidéo</small></p>
+        <p class="service-name">Essential Video</p>
+        <p class="service-desc">1 vertical UGC video 15–45s, delivered in your chosen format (Reels or TikTok), subtitles included, 1 revision.</p>
       </div>
       <div class="service-card featured">
-        <div class="popular-badge">Populaire</div>
+        <div class="popular-badge">Popular</div>
         <div class="service-icon" style="border-color: var(--accent-light);"><i class="ti ti-camera"></i></div>
-        <p class="service-name">Pack Voyage</p>
-        <p class="service-desc">3 vidéos UGC multi-formats (Reels, TikTok, Shorts), avec mannequin, 2 révisions, droits cédés 12 mois.</p>
-        <p class="service-price">380€ <small>/ pack</small></p>
+        <p class="service-name">Travel Pack</p>
+        <p class="service-desc">The complete visibility package for your brand.</p>
+        <div class="service-includes">
+          <span><i class="ti ti-check"></i> 1 UGC video (Reels / TikTok)</span>
+          <span><i class="ti ti-check"></i> Crossposted on my account</span>
+          <span><i class="ti ti-check"></i> Shared in my private WhatsApp group — 50+ women photographers</span>
+        </div>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="ti ti-star"></i></div>
-        <p class="service-name">Collaboration Long terme</p>
-        <p class="service-desc">6 vidéos/mois, formats variés, brief mensuel, exclusivité catégorie possible. Idéal pour les marques actives.</p>
-        <p class="service-price">Sur devis</p>
+        <p class="service-name">Long-term Collaboration</p>
+        <p class="service-desc">3 videos/month, varied formats, monthly brief. No exclusivity. Ideal for active brands looking for consistent, high-quality content.</p>
       </div>
     </div>
   </section>
-
-  <!-- À PROPOS -->
   <section id="about">
     <div class="section-header">
-      <p class="section-tag">À propos</p>
-      <h2>Qui suis-je</h2>
+      <p class="section-tag">About</p>
       <div class="section-line"></div>
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>Je suis photographe professionnel spécialisé dans la photo de produit en contexte voyage, avec mannequin. Mon travail allie l'authenticité du contenu UGC à la qualité visuelle d'un shooting professionnel.</p>
-        <p>Basé à Lyon, je travaille partout en Europe et au-delà. Chaque vidéo est pensée pour s'intégrer naturellement dans les feeds et convertir, sans paraître forcée.</p>
-        <p>Ma spécialité : donner envie. Faire qu'on veuille ce produit, dans cet endroit, avec ce style de vie.</p>
+        <p>I'm a professional photographer specialized in product photography, living between Bali and France. My work combines the authenticity of UGC content with the visual quality of a professional shoot — and above all, I bring real expertise and a community of photographers by my side.</p>
+        <p>I work everywhere in the world and I'm always traveling. Every video is crafted to fit naturally into feeds and convert, without ever feeling forced.</p>
+        <p>Being a micro-influencer in the photography niche is a real asset — my audience trusts my recommendations because they know I live and breathe this world every day.</p>
+        <p>My specialty: making people want that product, in that place, with that lifestyle.</p>
       </div>
       <div class="about-visual">
         <i class="ti ti-camera-selfie"></i>
-        <span class="img-label">Adel · Lyon</span>
+        <span class="img-label">Adel · Bali & France</span>
       </div>
     </div>
   </section>
-
-  <!-- CTA CONTACT -->
   <div class="cta-section" id="contact">
     <div>
-      <p class="cta-eyebrow">Travaillons ensemble</p>
-      <h2 class="cta-title">Une marque à mettre<br>en <em>lumière</em> ?</h2>
-      <a href="mailto:hello@adelstudio.fr" class="btn-light">Envoyer un brief →</a>
+      <p class="cta-eyebrow">Let's work together</p>
+      <h2 class="cta-title">Want me to showcase<br>your <em>product</em>?</h2>
+      <a href="mailto:adelstudio.ugc@gmail.com" class="btn-light">Send your request →</a>
     </div>
     <div class="contact-block">
-      <p>Contact direct</p>
-      <div class="contact-item"><i class="ti ti-mail"></i> hello@adelstudio.fr</div>
-      <div class="contact-item"><i class="ti ti-brand-instagram"></i> @adelstudio</div>
-      <div class="contact-item"><i class="ti ti-map-pin"></i> Lyon · Disponible partout</div>
+      <p>Get in touch</p>
+      <a href="mailto:adelstudio.ugc@gmail.com" class="contact-item"><i class="ti ti-mail"></i> adelstudio.ugc@gmail.com</a>
+      <a href="https://www.instagram.com/adelstudio.fr" target="_blank" class="contact-item"><i class="ti ti-brand-instagram"></i> @adelstudio.fr</a>
+      <a href="https://wa.me/33665179385" target="_blank" class="contact-item"><i class="ti ti-brand-whatsapp"></i> +33 6 65 17 93 85</a>
+      <div class="contact-item"><i class="ti ti-map-pin"></i> Bali & France · Available worldwide</div>
     </div>
   </div>
-
-  <!-- FOOTER -->
   <footer>
     <div class="footer-logo">Adel Studio</div>
     <ul class="footer-links">
-      <li><a href="#">Instagram</a></li>
+      <li><a href="https://www.instagram.com/adelstudio.fr" target="_blank">Instagram</a></li>
       <li><a href="#">TikTok</a></li>
       <li><a href="#">LinkedIn</a></li>
     </ul>
     <p class="footer-copy">© 2026 Adel Studio</p>
   </footer>
-
 </body>
 </html>
